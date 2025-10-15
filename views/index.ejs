@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Invoice Bank Verification</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🏦 Invoice Bank Verification</h1>
+      <p class="tagline">Secure verification for international wire transfers</p>
+    </div>
+  </header>
+  
+  <main class="container">
+    <div class="hero-section">
+      <h2>Verify Bank Account Details</h2>
+      <p class="description">
+        Enter an invoice number to verify the associated bank account information.
+        This helps prevent wire transfer fraud in international trade.
+      </p>
+    </div>
+    
+    <div class="search-container">
+      <form action="/verify" method="GET" id="verifyForm">
+        <div class="form-group">
+          <label for="invoice">Invoice Number</label>
+          <input 
+            type="text" 
+            id="invoice" 
+            name="invoice" 
+            placeholder="Enter invoice number (e.g., INV-2025-001)" 
+            required
+            pattern="[\w\-]+"
+            title="Only letters, numbers, underscores, and hyphens are allowed"
+          >
+        </div>
+        <button type="submit" class="btn btn-primary">Verify Invoice</button>
+      </form>
+    </div>
+    
+    <div class="info-section">
+      <h3>How It Works</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h4>Enter Invoice Number</h4>
+          <p>Type the invoice number you received from your supplier</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h4>Verify Details</h4>
+          <p>Our system checks the registered bank account information</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h4>Transfer Safely</h4>
+          <p>Use the verified bank details for your wire transfer</p>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Invoice Bank Verification System. All rights reserved.</p>
+      <p class="footer-note">Preventing wire transfer fraud through verified invoice data</p>
+    </div>
+  </footer>
+  
+  <script src="/js/main.js"></script>
+</body>
+</html>

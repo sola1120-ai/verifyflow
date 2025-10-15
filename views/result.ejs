@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Invoice Bank Verification</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🏦 Invoice Bank Verification</h1>
+      <p class="tagline">Secure verification for international wire transfers</p>
+    </div>
+  </header>
+  
+  <main class="container">
+    <div class="result-container">
+      <% if (found) { %>
+        <div class="result-card success">
+          <div class="result-icon">✓</div>
+          <h2>Invoice Verified Successfully!</h2>
+          <p class="result-message"><%= message %></p>
+          
+          <div class="bank-details">
+            <div class="detail-row">
+              <span class="detail-label">Invoice Number:</span>
+              <span class="detail-value"><%= invoice.invoice_number %></span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Bank Name:</span>
+              <span class="detail-value"><%= invoice.bank_name %></span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Bank Account Number:</span>
+              <span class="detail-value"><%= invoice.bank_account_number %></span>
+            </div>
+            <% if (invoice.beneficiary_name) { %>
+              <div class="detail-row">
+                <span class="detail-label">Beneficiary Name:</span>
+                <span class="detail-value"><%= invoice.beneficiary_name %></span>
+              </div>
+            <% } %>
+          </div>
+          
+          <div class="warning-box">
+            <strong>⚠️ Important:</strong> Always verify that these details match the information 
+            provided by your supplier through official channels before making any wire transfer.
+          </div>
+        </div>
+      <% } else { %>
+        <div class="result-card error">
+          <div class="result-icon">✗</div>
+          <h2>Invoice Not Found</h2>
+          <p class="result-message"><%= message %></p>
+          
+          <div class="info-box">
+            <p>This invoice number is not registered in our system. Please:</p>
+            <ul>
+              <li>Double-check the invoice number for typos</li>
+              <li>Contact your supplier to confirm the invoice number</li>
+              <li>Ensure the invoice has been registered in the verification system</li>
+            </ul>
+          </div>
+        </div>
+      <% } %>
+      
+      <div class="actions">
+        <a href="/" class="btn btn-primary">Verify Another Invoice</a>
+      </div>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Invoice Bank Verification System. All rights reserved.</p>
+      <p class="footer-note">Preventing wire transfer fraud through verified invoice data</p>
+    </div>
+  </footer>
+  
+  <script src="/js/main.js"></script>
+</body>
+</html>
